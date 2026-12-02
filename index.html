@@ -76,6 +76,7 @@ h1 .hl{color:var(--accent)}
 .scroll-hint i::after{content:"";position:absolute;left:0;top:-14px;width:1px;height:14px;background:var(--accent);animation:drip 1.8s ease-in infinite}
 @keyframes drip{to{top:28px}}
 @media (max-width:760px){.scroll-hint{display:none}.hero{padding-top:96px}}
+@media (max-width:480px){.term pre{padding:16px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}}
 
 /* pipeline */
 .pipe{display:flex;flex-wrap:wrap;gap:14px;list-style:none;margin:0;padding:0}
@@ -387,7 +388,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     {h:'IoT platforms',d:'Where telemetry becomes dashboards, rules and alarms.',c:'#FFB547',items:['ThingsBoard CE','Node-RED']},
     {h:'Protocols and hardware',d:'Getting signals off the machine and onto the network.',c:'#6FD3FF',items:['MQTT','Advantech WISE-4000','Siemens S7-200 SMART','Siemens IOT2050']},
     {h:'Data and languages',d:'Storing, querying and scripting the data.',c:'#FF3D81',items:['PostgreSQL','SQL','JavaScript','Python']},
-    {h:'Next up',d:'Where I am heading. [EDIT THIS]',c:'#7C5CFF',items:['Cloud engineering','[ADD]']}
+    {h:'Next up',d:'Where I am heading. [EDIT THIS]',c:'#9D87FF',items:['Cloud engineering','[ADD]']}
   ];
   function mono(n){var w=n.replace(/[\[\]]/g,'').split(/[\s-]+/).filter(Boolean);return w.length>1?(w[0][0]+w[1][0]).toUpperCase():n.replace(/[\[\]]/g,'').slice(0,2).toUpperCase()}
   var sg=document.getElementById('skillGrid');
