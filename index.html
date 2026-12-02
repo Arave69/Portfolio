@@ -25,7 +25,9 @@
 <meta name="twitter:image:alt" content="Ariff, system engineer: I turn factory floor signals into dashboards people act on.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- fonts load without blocking first paint -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
 <style>
 /* Layout idea: full-width dark single page, network-canvas hero, then stacked sections with scroll reveals. */
 :root{
@@ -33,7 +35,7 @@
   --text:#E6ECF5; --muted:#9AA9C2; --soft:#B4C0D4;
   --accent:#FFB547; --data:#6FD3FF;
   /* *-ink = the accent when used as text; darker in light theme so it keeps AA contrast */
-  --accent-ink:#FFB547; --data-ink:#6FD3FF; --ink-mix:100%; --hl-bg:none; --node:111,211,255;
+  --accent-ink:#FFB547; --data-ink:#6FD3FF; --ink-mix:100%; --hl-bg:none;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
   --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,sans-serif;
   color-scheme:dark;
@@ -42,14 +44,14 @@
   :root:not([data-theme="dark"]){
     --bg:#F4F6FA; --panel:#FFFFFF; --panel2:#EEF2F7; --line:#D9E0EA; --line2:#B9C4D4;
     --text:#0F1729; --muted:#4F5D75; --soft:#2E3A50;
-    --accent-ink:#8F5300; --data-ink:#0A6A94; --ink-mix:50%; --hl-bg:linear-gradient(transparent 62%,rgba(255,181,71,.45) 0); --node:14,116,164;
+    --accent-ink:#8F5300; --data-ink:#0A6A94; --ink-mix:50%; --hl-bg:linear-gradient(transparent 62%,rgba(255,181,71,.45) 0);
     color-scheme:light;
   }
 }
 :root[data-theme="light"]{
   --bg:#F4F6FA; --panel:#FFFFFF; --panel2:#EEF2F7; --line:#D9E0EA; --line2:#B9C4D4;
   --text:#0F1729; --muted:#4F5D75; --soft:#2E3A50;
-  --accent-ink:#8F5300; --data-ink:#0A6A94; --ink-mix:50%; --hl-bg:linear-gradient(transparent 62%,rgba(255,181,71,.45) 0); --node:14,116,164;
+  --accent-ink:#8F5300; --data-ink:#0A6A94; --ink-mix:50%; --hl-bg:linear-gradient(transparent 62%,rgba(255,181,71,.45) 0);
   color-scheme:light;
 }
 /* terminal and contact card stay dark in both themes */
@@ -245,6 +247,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .modal ul{margin:0;padding-left:20px;color:var(--soft);line-height:1.7}
 .modal .x{align-self:flex-end;min-height:44px;min-width:44px;background:none;border:1px solid var(--line2);color:var(--text);border-radius:6px;cursor:pointer;font-family:var(--mono)}
 .modal .x:hover{border-color:var(--accent)}
+
+.paused,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
 
 /* reveal: visible by default; JS opts below-fold items in */
 .pre{opacity:0;translate:0 24px}
@@ -640,14 +644,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   /* ---------- scroll progress + timeline fill ---------- */
   var bar=document.getElementById('bar'), tl=document.getElementById('tl'), ticking=false;
   function onScroll(){
-    var h=document.documentElement.scrollHeight-innerHeight;
+    /* read layout first, then write, so the browser lays out once */
+    var h=document.documentElement.scrollHeight-innerHeight, r=tl.getBoundingClientRect(), p=(innerHeight*0.65-r.top)/r.height;
     bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
-    var r=tl.getBoundingClientRect(), p=(innerHeight*0.65-r.top)/r.height;
     tl.style.setProperty('--p',Math.max(0,Math.min(1,p)));
     ticking=false;
   }
   addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
-  addEventListener('resize',onScroll); onScroll();
+  addEventListener('resize',onScroll); addEventListener('load',onScroll); /* CSS defaults already match the top of the page */
+
+  /* ---------- pause looping CSS animations while their section is offscreen ---------- */
+  if('IntersectionObserver' in window){
+    var aio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting)})});
+    [].forEach.call(document.querySelectorAll('.hero,.pipe,.photo,.vib'),function(el){aio.observe(el)});
+  }
 
   /* ---------- card tilt + spotlight (mouse only) ---------- */
   if(!reduce && matchMedia('(hover:hover)').matches){
@@ -669,7 +679,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     var dark=curTheme()==='dark';
     themeBtn.setAttribute('aria-pressed',dark);
     themeMeta.setAttribute('content',dark?'#0B1220':'#F4F6FA');
-    nodeRGB=getComputedStyle(root).getPropertyValue('--node').trim()||'111,211,255';
+    nodeRGB=dark?'111,211,255':'14,116,164'; /* canvas node colour per theme */
     if(reduce&&W)frame(); /* static canvas needs a redraw for the new colour */
   }
   themeBtn.addEventListener('click',function(){
@@ -726,7 +736,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     }
     if(running&&!reduce)requestAnimationFrame(frame);
   }
-  syncTheme(); size(); frame();
+  syncTheme();
+  function startNet(){size();frame()} /* after load, so it never delays first paint */
+  if(document.readyState==='complete')startNet();else addEventListener('load',startNet);
   addEventListener('resize',function(){size();if(reduce)frame()});
   var hero=document.querySelector('.hero');
   hero.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
