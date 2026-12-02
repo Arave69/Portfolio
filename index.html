@@ -260,6 +260,62 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .glass{animation:none}.grad{animation:none;background-position:0 0}
   .pre{opacity:1;translate:none}
 }
+
+/* print: Ctrl+P gives a one-page A4 resume. Keep this block last so it wins. */
+.print-only{display:none}
+@media print{
+  @page{size:A4;margin:12mm 14mm}
+  :root,:root[data-theme]{--bg:#fff;--panel:#fff;--panel2:#fff;--line:#CCD3DE;--text:#111;--muted:#444;--soft:#222;--accent-ink:#8F5300;--data-ink:#0A5A80;color-scheme:light}
+  body{background:#fff;color:#111;font-size:9.5pt;line-height:1.4}
+  *,*::before,*::after{animation:none!important;transition:none!important;box-shadow:none!important}
+  #bar,header.nav,.hero,section[aria-labelledby="h-flow"],.vib,footer,.scrim,.photo,.eyebrow,h2,
+  .shot,.more,.card .top,.cat>p,.tile i,.ab-who h3,.ab-way,.ab-det h3,.kv>:not(dd.pr){display:none!important}
+  .print-only{display:block}
+  .pre{opacity:1!important;translate:none!important}
+  .tl,.job,.cat,.card{position:static!important} /* keeps PDF text in reading order for ATS parsers */
+  .phead{margin:0 0 10pt}
+  .phead p{margin:0}
+  .pname{font-size:20pt;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+  .prole{font-size:10.5pt;color:#8F5300;font-weight:600;margin-top:2pt!important}
+  .pcontact{font-family:var(--mono);font-size:8pt;color:#333;margin-top:3pt!important}
+  section{padding:0 0 9pt}
+  .wrap{max-width:none;padding:0}
+  #about .wrap::before,#experience .wrap::before,#skills .wrap::before,#projects .wrap::before,.ab-det::before{
+    display:block;font-size:9.5pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8F5300;border-bottom:1px solid #CCD3DE;padding-bottom:2pt;margin-bottom:5pt}
+  #about .wrap::before{content:"Summary"}
+  #experience .wrap::before{content:"Experience"}
+  #skills .wrap::before{content:"Skills"}
+  #projects .wrap::before{content:"Projects"}
+  .ab-det::before{content:"Education"}
+  .about,.about-copy{display:block}
+  .about-copy p{font-size:9.5pt;max-width:none;color:#222;line-height:1.45}
+  .ab-det{margin-top:9pt}
+  .kv{display:block;border:0}
+  .kv dd.pr{padding:0;border:0;font-size:9.5pt;color:#111}
+  .tl{padding-left:0}
+  .tl::before,.tl::after,.job::before{display:none}
+  .job{display:grid;grid-template-columns:1fr auto;gap:0 12pt;padding:0 0 5pt}
+  .when{grid-area:1/2;font-size:8.5pt;line-height:1.5;color:#444}
+  .job-b{grid-area:1/1}
+  .job-b h3{display:inline;font-size:10pt}
+  .job-b .org{display:inline;margin-left:6pt;font-size:9.5pt;color:#0A5A80}
+  .job-b p{margin-top:1pt;font-size:9pt;color:#222}
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:3pt 18pt}
+  .cat{border:0;padding:0;background:none;overflow:visible;transform:none!important}
+  .cat::before{display:none}
+  .cat h3{display:inline;font-size:9.5pt;margin:0}
+  .cat h3::after{content:": "}
+  .tiles,.tile{display:inline}
+  .tile{padding:0;border:0;background:none}
+  .tile span{font-size:9.5pt}
+  .tile+.tile::before{content:", "}
+  .grid{display:block}
+  .card{display:contents} /* a <button> prints as one atomic box and lands out of order in the PDF text */
+  .cbody{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 8pt;padding:0;margin:0 0 5pt;break-inside:avoid}
+  .card h3{font-size:10pt}
+  .card .stk{order:1;font-size:8.5pt;color:#8F5300}
+  .card p{order:2;flex-basis:100%;margin-top:1pt;font-size:9pt;color:#222;line-height:1.4}
+}
 </style>
 </head>
 <body>
@@ -287,6 +343,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </header>
 
+<div class="print-only phead">
+  <p class="pname">Ariff</p>
+  <p class="prole">System Engineer · Industrial IoT (ThingsBoard CE, Node-RED, MQTT, PostgreSQL)</p>
+  <p class="pcontact">muhammad.ariff@irnow.com.my · github.com/Arave69 · linkedin.com/in/[YOUR-LINKEDIN-ID] · Malaysia (UTC+8) · arave69.github.io/Portfolio</p>
+</div>
+
 <main id="top">
 <section class="hero" aria-label="Introduction">
   <canvas id="net" aria-hidden="true"></canvas>
@@ -297,7 +359,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p class="lede">Hi, I'm Ariff. I build monitoring systems for manufacturing lines: devices, MQTT, rule chains and dashboards that show production as it happens.</p>
       <div class="btns">
         <a class="btn pri" href="#projects">View projects</a>
-        <a class="btn" href="resume.pdf">Download resume (PDF)</a>
+        <a class="btn" href="resume.pdf" download="Ariff-Resume.pdf" type="application/pdf">Download resume (PDF)</a>
       </div>
     </div>
     <div class="term" aria-label="Terminal summary">
@@ -341,14 +403,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <span class="dev" aria-hidden="true">SYS.ENG</span>
       </figure>
       <div class="about-copy">
-        <div class="pre rv"><h3>Who am I</h3><p>I'm Ariff, a system engineer at IRnow Sdn Bhd in Seri Kembangan, Malaysia. I build industrial IoT systems: dashboards, rule chain scripts and data pipelines that monitor and analyze manufacturing production lines.</p></div>
-        <div class="pre rv" style="--d:.08s"><h3>My approach</h3><p>I start from the line, not the software. I ask what the operator needs to see, then connect devices, MQTT, Node-RED and ThingsBoard so the numbers on screen match the machine in front of them.</p></div>
-        <div class="pre rv" style="--d:.16s"><h3>Personal details</h3>
+        <div class="ab-who pre rv"><h3>Who am I</h3><p>I'm Ariff, a system engineer at IRnow Sdn Bhd in Seri Kembangan, Malaysia. I build industrial IoT systems: dashboards, rule chain scripts and data pipelines that monitor and analyze manufacturing production lines.</p></div>
+        <div class="ab-way pre rv" style="--d:.08s"><h3>My approach</h3><p>I start from the line, not the software. I ask what the operator needs to see, then connect devices, MQTT, Node-RED and ThingsBoard so the numbers on screen match the machine in front of them.</p></div>
+        <div class="ab-det pre rv" style="--d:.16s"><h3>Personal details</h3>
           <dl class="kv">
             <dt>Name</dt><dd>Ariff</dd>
             <dt>Role</dt><dd>System Engineer, IRnow Sdn Bhd</dd>
             <dt>Location</dt><dd>Malaysia (UTC+8)</dd>
-            <dt>Education</dt><dd>[YOUR DEGREE, UNIVERSITY, YEAR]</dd>
+            <dt>Education</dt><dd class="pr">[YOUR DEGREE, UNIVERSITY, YEAR]</dd>
             <dt>Email</dt><dd><a href="mailto:muhammad.ariff@irnow.com.my">muhammad.ariff@irnow.com.my</a></dd>
             <dt>GitHub</dt><dd><a href="https://github.com/Arave69">github.com/Arave69</a></dd>
           </dl>
@@ -419,7 +481,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <p class="copied" id="copied" role="status"></p>
         </div>
       </div>
-      <div class="meta"><span>email <b>muhammad.ariff@irnow.com.my</b></span><span>based in <b>Malaysia (UTC+8)</b></span><span><a href="resume.pdf">Download resume</a></span></div>
+      <div class="meta"><span>email <b>muhammad.ariff@irnow.com.my</b></span><span>based in <b>Malaysia (UTC+8)</b></span><span><a href="resume.pdf" download="Ariff-Resume.pdf" type="application/pdf">Download resume</a></span></div>
     </div>
   </div>
 </section>

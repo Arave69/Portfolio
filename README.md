@@ -80,6 +80,21 @@ git push
 
 GitHub Actions deploys the site about one minute after the push.
 
+## Resume PDF
+
+`resume.pdf` is the "Download resume" file. It is printed from the website itself: the print stylesheet at the end of the `<style>` block turns the page into a one-page A4 resume (press `Ctrl+P` on the site to see it).
+
+Two ways to update it:
+
+- **Use your own PDF:** save it as `resume.pdf` in the project folder, replacing the old one, then commit and push.
+- **Regenerate from the site** after you fill in your details: start the local server (step 5 above), then in a second terminal run
+
+  ```powershell
+  & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD\resume.pdf" http://127.0.0.1:5510/
+  ```
+
+  Open `resume.pdf` and check it is still one page.
+
 ## Contact form (Web3Forms, free plan)
 
 The form sends messages to your inbox through [Web3Forms](https://web3forms.com). The free plan allows 250 submissions per month with no credit card and no pay-as-you-go billing.
