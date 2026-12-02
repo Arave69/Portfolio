@@ -78,3 +78,19 @@ git push
 ```
 
 GitHub Actions deploys the site about one minute after the push.
+
+## Sharing preview (SEO and social)
+
+- Title, description, Open Graph and Twitter tags are at the top of `index.html`. They point at `https://arave69.github.io/Portfolio/`. If the site moves (custom domain, CloudFront), search for `arave69.github.io/Portfolio` and replace it.
+- `favicon.svg` is the browser tab icon.
+- `og-image.png` (1200 × 630) is the picture shown when the link is shared on LinkedIn, WhatsApp, X and others. Its source is `tools/og-image.html`.
+
+### Regenerate og-image.png
+
+Start the local server (step 5 above), then in a second terminal:
+
+```powershell
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 --screenshot="$PWD\og-image.png" http://127.0.0.1:5510/tools/og-image.html
+```
+
+LinkedIn caches previews. After changing the image, paste your URL into <https://www.linkedin.com/post-inspector/> to refresh it.

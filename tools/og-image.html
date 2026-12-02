@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Source for og-image.png (1200x630). Regenerate: see README "Regenerate og-image.png". -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>og-image source</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@500;700&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0B1220}
+body{position:relative;font-family:'IBM Plex Sans',sans-serif;color:#E6ECF5}
+canvas{position:absolute;inset:0}
+.fade{position:absolute;inset:0;background:radial-gradient(ellipse at 28% 45%,rgba(11,18,32,.2),#0B1220 75%)}
+.box{position:absolute;left:80px;top:72px;right:80px;bottom:64px;display:flex;flex-direction:column}
+.logo{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:28px}
+.logo b{color:#FFB547}
+h1{margin:auto 0 0;font-size:68px;line-height:1.06;letter-spacing:-.02em;font-weight:700;max-width:1040px}
+h1 span{color:#FFB547}
+.role{margin-top:28px;font-family:'IBM Plex Mono',monospace;font-size:26px;color:#6FD3FF}
+.url{margin-top:auto;font-family:'IBM Plex Mono',monospace;font-size:22px;color:#9AA9C2;display:flex;justify-content:space-between}
+.bar{position:absolute;left:0;top:0;height:8px;width:100%;background:linear-gradient(90deg,#FFB547,#FF3D81,#7C5CFF,#22D3EE)}
+</style>
+</head>
+<body>
+<canvas id="c" width="1200" height="630"></canvas>
+<div class="fade"></div>
+<div class="bar"></div>
+<div class="box">
+  <div class="logo">ariff<b>@</b>portfolio</div>
+  <h1>I turn factory floor signals into <span>dashboards</span> people act on.</h1>
+  <div class="role">System Engineer · ThingsBoard · Node-RED · MQTT</div>
+  <div class="url" style="margin-top:36px"><span>arave69.github.io/Portfolio</span><span>Industrial IoT → Cloud</span></div>
+</div>
+<script>
+/* fixed seed so the image is the same every time */
+var s=7;function r(){s=(s*16807)%2147483647;return s/2147483647}
+var x=document.getElementById('c').getContext('2d'),n=[],i,j;
+for(i=0;i<70;i++)n.push([r()*1200,r()*630]);
+for(i=0;i<n.length;i++)for(j=i+1;j<n.length;j++){var dx=n[i][0]-n[j][0],dy=n[i][1]-n[j][1],d=Math.sqrt(dx*dx+dy*dy);if(d<150){x.strokeStyle='rgba(111,211,255,'+(0.35*(1-d/150))+')';x.beginPath();x.moveTo(n[i][0],n[i][1]);x.lineTo(n[j][0],n[j][1]);x.stroke()}}
+x.fillStyle='rgba(111,211,255,.9)';n.forEach(function(p){x.beginPath();x.arc(p[0],p[1],2.4,0,7);x.fill()});
+x.fillStyle='#FFB547';[5,17,33,48,61].forEach(function(k){x.beginPath();x.arc(n[k][0],n[k][1],4,0,7);x.fill()});
+</script>
+</body>
+</html>
