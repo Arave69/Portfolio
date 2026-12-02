@@ -39,6 +39,7 @@ All of these are in `index.html`.
 | `[ADD YOUR STACK]` | PROJECT 04 and PROJECT 05 | `Node-RED · PostgreSQL · ThingsBoard` |
 | `[EDIT THIS]` and `[ADD]` | Skills > Next up | e.g. `AWS`, `Docker`, `Terraform` |
 | `[ADD LINK OR SCREENSHOT]` | bottom of every project pop-up | a link, or delete the line |
+| `[YOUR-WEB3FORMS-ACCESS-KEY]` | Contact form | your Web3Forms key, see "Contact form" below |
 
 Tips:
 
@@ -78,6 +79,21 @@ git push
 ```
 
 GitHub Actions deploys the site about one minute after the push.
+
+## Contact form (Web3Forms, free plan)
+
+The form sends messages to your inbox through [Web3Forms](https://web3forms.com). The free plan allows 250 submissions per month with no credit card and no pay-as-you-go billing.
+
+1. Open <https://web3forms.com>, type the email address that should receive messages, and click **Create Access Key**.
+2. Open the email from Web3Forms and copy the access key (it looks like `a1b2c3d4-....`).
+3. In `index.html` search for `[YOUR-WEB3FORMS-ACCESS-KEY]` and replace it with the key. Keep the quotes around it.
+4. Commit and push (step 6 above). Send yourself a test message from the live site.
+
+Notes:
+
+- The access key is meant to be public. It only lets people send messages to you; it cannot read anything.
+- Until the key is filled in, or if Web3Forms is unreachable, the form opens the visitor's email app with the message already written, so nothing is lost.
+- The hidden `botcheck` box is a spam trap. Leave it in.
 
 ## Sharing preview (SEO and social)
 

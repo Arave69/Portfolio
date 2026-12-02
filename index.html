@@ -218,6 +218,17 @@ h1 .hl{color:var(--accent-ink);background:var(--hl-bg)}
 .btn.neon{background:transparent;color:var(--text);font-family:inherit;cursor:pointer;min-height:54px;padding:0 24px;font-size:16px;border:1px solid #22D3EE;box-shadow:inset 0 0 18px rgba(34,211,238,.15),0 0 18px rgba(34,211,238,.25)}
 .btn.neon:hover{background:rgba(34,211,238,.12);border-color:#22D3EE}
 .copied{min-height:22px;margin:16px 0 0;font-family:var(--mono);font-size:13px;color:#22D3EE}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 48px;align-items:start}
+.cform{display:grid;gap:14px}
+.cform .hp{display:none}
+.field{display:grid;gap:6px}
+.field label{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.field input,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:rgba(11,18,32,.6);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;min-height:48px;transition:border-color .2s}
+.field textarea{resize:vertical;min-height:132px}
+.field input:focus,.field textarea:focus{border-color:#22D3EE}
+.cform .btn{justify-self:start}
+.cform .copied{margin:0}
+.calt .note{margin:0 0 16px;color:var(--soft);font-size:16px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--muted)}
 .meta b{color:var(--text);font-weight:500}
 @media (max-width:760px){.vib{padding:80px 0 88px}}
@@ -384,13 +395,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p class="eyebrow">05 / contact</p>
       <h2 id="h-contact">Have a line to monitor? <span class="grad">Let's build it.</span></h2>
       <p class="lead">Open to projects and conversations about industrial IoT, dashboards and data pipelines. Send me a message and I'll get back to you.</p>
-      <div class="cta">
-        <a class="btn glow" href="mailto:muhammad.ariff@irnow.com.my">Email me</a>
-        <button class="btn neon" id="copyMail" type="button" data-email="muhammad.ariff@irnow.com.my">Copy email</button>
-        <a class="btn neon" href="https://github.com/Arave69">GitHub</a>
-        <a class="btn neon" href="https://www.linkedin.com/in/[YOUR-LINKEDIN-ID]/">LinkedIn</a>
+      <div class="cgrid">
+        <!-- Web3Forms: free plan, 250 submissions/month. Paste your access key below (see README). -->
+        <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="[YOUR-WEB3FORMS-ACCESS-KEY]">
+          <input type="hidden" name="subject" value="New message from your portfolio">
+          <input type="hidden" name="from_name" value="Portfolio contact form">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+          <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" maxlength="5000" required></textarea></div>
+          <button class="btn glow" type="submit">Send message</button>
+          <p class="copied" id="fstatus" role="status"></p>
+        </form>
+        <div class="calt">
+          <p class="note">Prefer email? Write to me directly or find me here.</p>
+          <div class="cta">
+            <a class="btn neon" href="mailto:muhammad.ariff@irnow.com.my">Email me</a>
+            <button class="btn neon" id="copyMail" type="button" data-email="muhammad.ariff@irnow.com.my">Copy email</button>
+            <a class="btn neon" href="https://github.com/Arave69">GitHub</a>
+            <a class="btn neon" href="https://www.linkedin.com/in/[YOUR-LINKEDIN-ID]/">LinkedIn</a>
+          </div>
+          <p class="copied" id="copied" role="status"></p>
+        </div>
       </div>
-      <p class="copied" id="copied" role="status"></p>
       <div class="meta"><span>email <b>muhammad.ariff@irnow.com.my</b></span><span>based in <b>Malaysia (UTC+8)</b></span><span><a href="resume.pdf">Download resume</a></span></div>
     </div>
   </div>
@@ -472,6 +500,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     function ok(){cd.textContent='Copied '+em}
     function fail(){cd.textContent='Copy blocked here. Select the email and copy it manually.'}
     try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(em).then(ok,fail)}else{fail()} }catch(e){fail()}
+  });
+
+  /* ---------- contact form (Web3Forms, mailto fallback) ---------- */
+  var form=document.getElementById('cform'), fst=document.getElementById('fstatus'), myMail=cm.getAttribute('data-email');
+  function fval(n){return form.elements.namedItem(n).value}
+  function mailFallback(){
+    var body='Name: '+fval('name')+'\nEmail: '+fval('email')+'\n\n'+fval('message');
+    location.href='mailto:'+myMail+'?subject='+encodeURIComponent('Portfolio contact')+'&body='+encodeURIComponent(body);
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); /* runs only after the browser's required/email checks pass */
+    if(fval('access_key').charAt(0)==='['){fst.textContent='Opening your email app...';mailFallback();return} /* key not set yet */
+    var btn=form.querySelector('button[type=submit]'); btn.disabled=true; fst.textContent='Sending...';
+    fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)})
+      .then(function(r){return r.json()})
+      .then(function(d){if(!d.success)throw new Error(d.message);form.reset();fst.textContent='Thanks, your message was sent. I will reply by email.'})
+      .catch(function(){fst.textContent='Could not send right now. Opening your email app instead...';mailFallback()})
+      .then(function(){btn.disabled=false});
   });
 
   /* ---------- mobile nav ---------- */
