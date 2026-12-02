@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="IBM Plex Mono,Menlo,Consolas,monospace">
+<rect width="800" height="500" fill="#0F1729"/>
+<rect width="800" height="36" fill="#121B2E"/>
+<circle cx="20" cy="18" r="5" fill="#3A4B6E"/><circle cx="38" cy="18" r="5" fill="#3A4B6E"/><circle cx="56" cy="18" r="5" fill="#3A4B6E"/>
+<text x="80" y="22" font-size="12" fill="#9AA9C2">ThingsBoard / injection molding / OEE</text>
+<rect x="24" y="56" width="340" height="270" rx="8" fill="#121B2E" stroke="#24324D"/>
+<text x="40" y="80" font-size="12" fill="#9AA9C2">OEE</text>
+<path d="M82 270A110 110 0 0 1 306 270" fill="none" stroke="#24324D" stroke-width="22" stroke-linecap="round"/>
+<path d="M82 270A110 110 0 0 1 269.8 192.2" fill="none" stroke="#FFB547" stroke-width="22" stroke-linecap="round"/>
+<text x="194" y="262" font-size="34" text-anchor="middle" fill="#E6ECF5" font-weight="600">OEE</text>
+<text x="194" y="300" font-size="11" text-anchor="middle" fill="#9AA9C2">availability x performance x quality</text>
+<rect x="388" y="56" width="388" height="270" rx="8" fill="#121B2E" stroke="#24324D"/>
+<g font-size="12" fill="#9AA9C2">
+<text x="408" y="96">Availability</text><rect x="408" y="106" width="340" height="14" rx="7" fill="#24324D"/><rect x="408" y="106" width="270" height="14" rx="7" fill="#6FD3FF"/>
+<text x="408" y="156">Performance</text><rect x="408" y="166" width="340" height="14" rx="7" fill="#24324D"/><rect x="408" y="166" width="236" height="14" rx="7" fill="#6FD3FF"/>
+<text x="408" y="216">Quality</text><rect x="408" y="226" width="340" height="14" rx="7" fill="#24324D"/><rect x="408" y="226" width="312" height="14" rx="7" fill="#6FD3FF"/>
+<text x="408" y="280">Bottle count</text><rect x="408" y="290" width="160" height="16" rx="4" fill="#FFB547"/></g>
+<rect x="24" y="346" width="752" height="96" rx="8" fill="#121B2E" stroke="#24324D"/>
+<text x="40" y="368" font-size="12" fill="#9AA9C2">MACHINE STATE TIMELINE</text>
+<g><rect x="40" y="382" width="150" height="30" rx="4" fill="#6FD3FF"/><rect x="194" y="382" width="40" height="30" rx="4" fill="#FFB547"/><rect x="238" y="382" width="210" height="30" rx="4" fill="#6FD3FF"/><rect x="452" y="382" width="24" height="30" rx="4" fill="#FFB547"/><rect x="480" y="382" width="180" height="30" rx="4" fill="#6FD3FF"/><rect x="664" y="382" width="96" height="30" rx="4" fill="#3A4B6E"/></g>
+<g font-size="11" fill="#9AA9C2"><circle cx="48" cy="430" r="4" fill="#6FD3FF"/><text x="58" y="434">run</text><circle cx="108" cy="430" r="4" fill="#FFB547"/><text x="118" y="434">stop</text><circle cx="178" cy="430" r="4" fill="#3A4B6E"/><text x="188" y="434">idle</text></g>
+<text x="24" y="478" font-size="11" fill="#3A4B6E">placeholder illustration, replace with a real ThingsBoard screenshot</text>
+</svg>

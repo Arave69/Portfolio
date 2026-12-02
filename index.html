@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ariff Portfolio</title>
+<meta name="description" content="Ariff, system engineer building industrial IoT monitoring with ThingsBoard, Node-RED and MQTT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: full-width dark single page, network-canvas hero, then stacked sections with scroll reveals. */
+:root{
+  --bg:#0B1220; --panel:#121B2E; --panel2:#0F1729; --line:#24324D; --line2:#3A4B6E;
+  --text:#E6ECF5; --muted:#9AA9C2; --soft:#B4C0D4;
+  --accent:#FFB547; --data:#6FD3FF;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--data);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.eyebrow{font-family:var(--mono);font-size:14px;color:var(--accent);margin:0 0 8px}
+h2{margin:0 0 36px;font-size:clamp(28px,4vw,38px);letter-spacing:-.01em;text-wrap:balance}
+h1,h3{text-wrap:balance}
+
+/* progress + nav */
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:60}
+header.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,18,32,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--mono);font-weight:600;color:var(--text)}
+.logo b{color:var(--accent)}
+.links{display:flex;gap:28px;font-family:var(--mono);font-size:14px}
+.links a{color:var(--text);position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
+.links a:hover::after,.links a:focus-visible::after{transform:scaleX(1)}
+.links a:hover{text-decoration:none}
+.burger{display:none;background:none;border:1px solid var(--line2);color:var(--text);border-radius:6px;width:44px;height:44px;cursor:pointer}
+@media (max-width:760px){
+  .burger{display:inline-flex;align-items:center;justify-content:center}
+  .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px 16px;display:none}
+  .links.open{display:flex}
+  .links a{padding:14px 0;font-size:16px}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:112px 0 64px;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(11,18,32,.15),var(--bg) 78%);z-index:1;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:48px;align-items:center;width:100%}
+.hero-copy{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.role{font-family:var(--mono);font-size:15px;color:var(--accent);min-height:24px}
+.cur{display:inline-block;width:9px;height:17px;background:var(--accent);vertical-align:-3px;margin-left:2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{margin:0;font-size:clamp(36px,6.4vw,64px);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+h1 .hl{color:var(--accent)}
+.lede{margin:0;font-size:18px;line-height:1.6;color:var(--muted);max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;font-size:15px;border:1px solid var(--line2);color:var(--text);transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#0B1220}
+.btn.pri:hover{background:#ffc66f}
+.term{flex:1 1 400px;min-width:0;background:rgba(15,23,41,.9);border:1px solid var(--line);border-radius:10px;overflow:hidden;animation:float 7s ease-in-out infinite;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--line2)}
+.term pre{margin:0;padding:20px;font-family:var(--mono);font-size:14px;line-height:1.75;overflow-x:auto;white-space:pre}
+.p{color:var(--accent)} .d{color:var(--data)} .m{color:var(--muted)}
+.scroll-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-hint i{width:1px;height:28px;background:var(--line2);position:relative;overflow:hidden}
+.scroll-hint i::after{content:"";position:absolute;left:0;top:-14px;width:1px;height:14px;background:var(--accent);animation:drip 1.8s ease-in infinite}
+@keyframes drip{to{top:28px}}
+@media (max-width:760px){.scroll-hint{display:none}.hero{padding-top:96px}}
+
+/* pipeline */
+.pipe{display:flex;flex-wrap:wrap;gap:14px;list-style:none;margin:0;padding:0}
+.step{flex:1 1 170px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;position:relative;animation:pulse 5s infinite;animation-delay:calc(var(--i)*1s)}
+.step small{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.step strong{display:block;font-size:16px;margin-top:4px}
+.step span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+@keyframes pulse{0%,18%{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,181,71,.12),0 0 24px rgba(255,181,71,.18)}22%,100%{border-color:var(--line);box-shadow:none}}
+
+/* projects */
+.grid{display:flex;flex-wrap:wrap;gap:20px}
+.card{flex:1 1 440px;min-width:0;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;display:flex;flex-direction:column;gap:0;cursor:pointer;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out,border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(255,181,71,.10),transparent 60%);opacity:0;transition:opacity .2s;pointer-events:none}
+.card:hover{border-color:var(--accent);box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.card:hover::before{opacity:1}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--panel2)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .shot img{transform:scale(1.05)}
+.shot .kind{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:12px;background:rgba(11,18,32,.85);color:var(--data);padding:4px 10px;border-radius:4px;border:1px solid var(--line2)}
+.cbody{padding:24px 28px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .top{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.card h3{margin:0;font-size:22px}
+.card p{margin:0;font-size:15px;line-height:1.6;color:var(--soft)}
+.card .stk{font-family:var(--mono);font-size:13px;color:var(--accent);line-height:1.6}
+.card .more{font-family:var(--mono);font-size:13px;color:var(--data);margin-top:auto}
+
+/* about */
+.about{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.photo{flex:0 1 340px;min-width:0;margin:0;position:relative}
+.frame{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:var(--panel2);aspect-ratio:5/6}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,18,32,.7));pointer-events:none}
+.photo .dev{position:absolute;right:-14px;bottom:24px;z-index:2;background:var(--accent);color:#0B1220;font-family:var(--mono);font-weight:600;font-size:14px;padding:8px 14px;border-radius:6px;box-shadow:0 12px 30px -10px rgba(255,181,71,.5);animation:float 6s ease-in-out infinite}
+.photo::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--accent);border-radius:14px;opacity:.5;z-index:-1}
+.about-copy{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:32px}
+.about-copy h3{margin:0 0 10px;font-size:20px;display:flex;align-items:center;gap:10px}
+.about-copy h3::before{content:"";width:22px;height:2px;background:var(--accent)}
+.about-copy p{margin:0;color:var(--soft);font-size:16px;line-height:1.7;max-width:62ch}
+.kv{margin:0;display:grid;grid-template-columns:minmax(110px,max-content) 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kv dt,.kv dd{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.kv dt{font-family:var(--mono);color:var(--muted);background:var(--panel)}
+.kv dd{color:var(--text);word-break:break-word}
+.kv dt:last-of-type,.kv dd:last-of-type{border-bottom:0}
+
+/* skills */
+.skills{display:flex;flex-wrap:wrap;gap:20px}
+.cat{flex:1 1 440px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.cat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--accent))}
+.cat:hover{border-color:var(--c,var(--accent));transform:translateY(-3px)}
+.cat h3{margin:0 0 6px;font-size:20px}
+.cat > p{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.5}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.tile{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--c,var(--accent))}
+.tile i{flex:0 0 36px;height:36px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-weight:600;font-size:13px;color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 14%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--accent)) 40%,transparent)}
+.tile span{font-size:14px;line-height:1.3;min-width:0}
+
+/* timeline */
+.tl{position:relative;padding-left:28px;--p:0}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:5px;top:6px;width:2px;height:calc((100% - 12px)*var(--p));background:var(--accent)}
+.job{position:relative;display:flex;flex-wrap:wrap;gap:8px 40px;padding:0 0 40px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-28px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.when{flex:0 0 190px;font-family:var(--mono);font-size:13px;color:var(--muted);line-height:1.7}
+.job-b{flex:1 1 380px;min-width:0}
+.job-b h3{margin:0;font-size:20px}
+.job-b .org{color:var(--data);font-size:15px;margin-top:2px}
+.job-b p{margin:10px 0 0;color:var(--soft);font-size:15px;line-height:1.6}
+
+/* contact: vibrant */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.vib{position:relative;overflow:hidden;padding:120px 0 128px}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;pointer-events:none}
+.b1{width:420px;height:420px;background:#FFB547;left:-80px;top:-60px;animation:drift 14s ease-in-out infinite}
+.b2{width:460px;height:460px;background:#FF3D81;right:-100px;top:20px;animation:drift 17s ease-in-out infinite reverse}
+.b3{width:420px;height:420px;background:#7C5CFF;left:30%;bottom:-160px;animation:drift 19s ease-in-out infinite}
+.b4{width:300px;height:300px;background:#22D3EE;right:18%;bottom:-100px;animation:drift 16s ease-in-out infinite reverse}
+@keyframes drift{50%{transform:translate(60px,-40px) scale(1.12)}}
+.glass{position:relative;z-index:1;border:2px solid transparent;border-radius:20px;padding:clamp(28px,6vw,64px);
+  background:linear-gradient(rgba(11,18,32,.84),rgba(11,18,32,.84)) padding-box,conic-gradient(from var(--ang),#FFB547,#FF3D81,#7C5CFF,#22D3EE,#FFB547) border-box;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:spin 8s linear infinite;box-shadow:0 40px 90px -30px rgba(255,61,129,.45)}
+@keyframes spin{to{--ang:360deg}}
+.glass .eyebrow{color:#22D3EE}
+.glass h2{font-size:clamp(32px,6vw,60px);line-height:1.05;margin:0 0 20px;letter-spacing:-.02em}
+.grad{background:linear-gradient(90deg,#FFB547,#FF3D81,#7C5CFF,#22D3EE,#FFB547);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.glass .lead{margin:0 0 32px;color:var(--soft);font-size:18px;line-height:1.6;max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn.glow{border:0;background:linear-gradient(90deg,#FFB547,#FF3D81);color:#0B1220;font-size:16px;min-height:54px;padding:0 28px;box-shadow:0 0 0 0 rgba(255,61,129,.6),0 14px 34px -10px rgba(255,61,129,.7);animation:ping 2.6s ease-out infinite;cursor:pointer;font-family:inherit}
+.btn.glow:hover{filter:brightness(1.08)}
+@keyframes ping{70%,100%{box-shadow:0 0 0 18px rgba(255,61,129,0),0 14px 34px -10px rgba(255,61,129,.7)}}
+.btn.neon{background:transparent;color:var(--text);font-family:inherit;cursor:pointer;min-height:54px;padding:0 24px;font-size:16px;border:1px solid #22D3EE;box-shadow:inset 0 0 18px rgba(34,211,238,.15),0 0 18px rgba(34,211,238,.25)}
+.btn.neon:hover{background:rgba(34,211,238,.12);border-color:#22D3EE}
+.copied{min-height:22px;margin:16px 0 0;font-family:var(--mono);font-size:13px;color:#22D3EE}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--muted)}
+.meta b{color:var(--text);font-weight:500}
+@media (max-width:760px){.vib{padding:80px 0 88px}}
+footer{padding:32px 0 48px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(5,9,18,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:70;display:none;align-items:center;justify-content:center;padding:16px;opacity:0}
+.scrim.show{display:flex;animation:fade .2s forwards}
+@keyframes fade{to{opacity:1}}
+.modal{width:100%;max-width:620px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:14px;animation:pop .25s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:translateY(16px) scale(.97)}}
+.modal h3{margin:0;font-size:26px}
+.modal ul{margin:0;padding-left:20px;color:var(--soft);line-height:1.7}
+.modal .x{align-self:flex-end;min-height:44px;min-width:44px;background:none;border:1px solid var(--line2);color:var(--text);border-radius:6px;cursor:pointer;font-family:var(--mono)}
+.modal .x:hover{border-color:var(--accent)}
+
+/* reveal: visible by default; JS opts below-fold items in */
+.pre{opacity:0;translate:0 24px}
+.rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.card.rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .15s ease-out,border-color .2s,box-shadow .2s}
+.cat.rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),border-color .2s,transform .2s}
+.pre.in{opacity:1;translate:none}
+
+@media (max-width:760px){section{padding:64px 0}.when{flex-basis:100%}.photo{flex-basis:100%;max-width:340px;margin-left:14px}.photo .dev{right:-10px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .glass{animation:none}.grad{animation:none;background-position:0 0}
+  .pre{opacity:1;translate:none}
+}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">ariff<b>@</b>portfolio</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#about">/about</a>
+      <a href="#skills">/skills</a>
+      <a href="#projects">/projects</a>
+      <a href="#experience">/experience</a>
+      <a href="#contact">/contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="role"><span id="role">system engineer</span><span class="cur" aria-hidden="true"></span></div>
+      <h1>I turn factory floor signals into <span class="hl">dashboards</span> people act on.</h1>
+      <p class="lede">Hi, I'm Ariff. I build monitoring systems for manufacturing lines: devices, MQTT, rule chains and dashboards that show production as it happens.</p>
+      <div class="btns">
+        <a class="btn pri" href="#projects">View projects</a>
+        <a class="btn" href="resume.pdf">Download resume (PDF)</a>
+      </div>
+    </div>
+    <div class="term" aria-label="Terminal summary">
+      <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:8px">ariff@irnow: ~</span></div>
+<pre><span class="p">$</span> whoami
+<span class="m">ariff, system engineer, Seri Kembangan, MY</span>
+
+<span class="p">$</span> cat stack.txt
+<span class="d">ThingsBoard CE · Node-RED · MQTT</span>
+<span class="d">Advantech WISE-4000 · PostgreSQL</span>
+
+<span class="p">$</span> mqtt sub factory/line-01/telemetry
+<span class="m" id="tele">{"bottleCount": 1280, "state": "RUN"}</span>
+</pre>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">scroll<i></i></div>
+</section>
+
+<section aria-labelledby="h-flow" style="padding-top:24px">
+  <div class="wrap">
+    <p class="eyebrow pre rv">// how data moves in my projects</p>
+    <h2 id="h-flow" class="pre rv" style="--d:.05s">From sensor to screen</h2>
+    <ol class="pipe">
+      <li class="step pre rv" style="--i:0;--d:.0s"><small>01</small><strong>Devices</strong><span>Advantech WISE-4000, Siemens S7-200 SMART PLCs, cameras</span></li>
+      <li class="step pre rv" style="--i:1;--d:.08s"><small>02</small><strong>MQTT</strong><span>Lightweight telemetry from the line</span></li>
+      <li class="step pre rv" style="--i:2;--d:.16s"><small>03</small><strong>Node-RED</strong><span>Parse, clean and route the data</span></li>
+      <li class="step pre rv" style="--i:3;--d:.24s"><small>04</small><strong>ThingsBoard</strong><span>Rule chains for OEE, counts and alarms</span></li>
+      <li class="step pre rv" style="--i:4;--d:.32s"><small>05</small><strong>Dashboard</strong><span>Live view for operators and managers</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="h-about">
+  <div class="wrap">
+    <p class="eyebrow pre rv">01 / about</p>
+    <h2 id="h-about" class="pre rv" style="--d:.05s">Get to know me</h2>
+    <div class="about">
+      <figure class="photo pre rv">
+        <div class="frame"><img src="img/profile.svg" alt="Portrait of Ariff (placeholder, replace with your photo)" width="400" height="480"></div>
+        <span class="dev" aria-hidden="true">SYS.ENG</span>
+      </figure>
+      <div class="about-copy">
+        <div class="pre rv"><h3>Who am I</h3><p>I'm Ariff, a system engineer at IRnow Sdn Bhd in Seri Kembangan, Malaysia. I build industrial IoT systems: dashboards, rule chain scripts and data pipelines that monitor and analyze manufacturing production lines.</p></div>
+        <div class="pre rv" style="--d:.08s"><h3>My approach</h3><p>I start from the line, not the software. I ask what the operator needs to see, then connect devices, MQTT, Node-RED and ThingsBoard so the numbers on screen match the machine in front of them.</p></div>
+        <div class="pre rv" style="--d:.16s"><h3>Personal details</h3>
+          <dl class="kv">
+            <dt>Name</dt><dd>Ariff</dd>
+            <dt>Role</dt><dd>System Engineer, IRnow Sdn Bhd</dd>
+            <dt>Location</dt><dd>Malaysia (UTC+8)</dd>
+            <dt>Education</dt><dd>[YOUR DEGREE, UNIVERSITY]</dd>
+            <dt>Email</dt><dd>[YOUR EMAIL]</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" aria-labelledby="h-skills">
+  <div class="wrap">
+    <p class="eyebrow pre rv">02 / skills and tools</p>
+    <h2 id="h-skills" class="pre rv" style="--d:.05s">My tech stack</h2>
+    <div class="skills" id="skillGrid"></div>
+  </div>
+</section>
+
+<section id="projects" aria-labelledby="h-proj">
+  <div class="wrap">
+    <p class="eyebrow pre rv">03 / projects</p>
+    <h2 id="h-proj" class="pre rv" style="--d:.05s">Things I've built and shipped</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+
+
+<section id="experience" aria-labelledby="h-exp">
+  <div class="wrap">
+    <p class="eyebrow pre rv">04 / experience</p>
+    <h2 id="h-exp" class="pre rv" style="--d:.05s">Where I've worked</h2>
+    <div class="tl" id="tl">
+      <div class="job pre rv"><div class="when">Nov 2025 to present</div><div class="job-b"><h3>System Engineer</h3><div class="org">IRnow Sdn Bhd, Seri Kembangan</div><p>Dashboards, rule chain scripts and data pipelines for monitoring and analyzing manufacturing production lines.</p></div></div>
+      <div class="job pre rv"><div class="when">[DATES]</div><div class="job-b"><h3>[YOUR ROLE]</h3><div class="org">SHJ Interia</div><p>IT and data work. [ADD 1 OR 2 RESULTS YOU ARE PROUD OF]</p></div></div>
+      <div class="job pre rv"><div class="when">[YEAR]</div><div class="job-b"><h3>Research paper</h3><div class="org">Conference paper</div><p>Hybrid genetic algorithm and neural network model for medical diagnosis of breast cancer.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="vib" aria-labelledby="h-contact">
+  <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+  <div class="blob b3" aria-hidden="true"></div><div class="blob b4" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="glass pre rv">
+      <p class="eyebrow">05 / contact</p>
+      <h2 id="h-contact">Have a line to monitor? <span class="grad">Let's build it.</span></h2>
+      <p class="lead">Open to projects and conversations about industrial IoT, dashboards and data pipelines. Send me a message and I'll get back to you.</p>
+      <div class="cta">
+        <a class="btn glow" href="mailto:you@example.com">Email me</a>
+        <button class="btn neon" id="copyMail" type="button" data-email="you@example.com">Copy email</button>
+        <a class="btn neon" href="https://github.com/">GitHub</a>
+        <a class="btn neon" href="https://linkedin.com/">LinkedIn</a>
+      </div>
+      <p class="copied" id="copied" role="status"></p>
+      <div class="meta"><span>email <b>[YOUR EMAIL]</b></span><span>based in <b>Malaysia (UTC+8)</b></span><span><a href="resume.pdf">Download resume</a></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Ariff</span><span>plain HTML, CSS and JavaScript</span></div></footer>
+
+<div class="scrim" id="scrim" role="presentation">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" id="modal">
+    <button class="x" id="mclose" aria-label="Close details">esc</button>
+    <img id="m-img" alt="" width="800" height="500" style="width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:8px;border:1px solid var(--line)">
+    <div id="m-tag" style="font-family:var(--mono);font-size:12px;color:var(--data)"></div>
+    <h3 id="m-title"></h3>
+    <p id="m-body" style="margin:0;color:var(--soft);line-height:1.6"></p>
+    <ul id="m-list"></ul>
+    <div id="m-stack" style="font-family:var(--mono);font-size:13px;color:var(--accent);line-height:1.6"></div>
+    <div style="font-family:var(--mono);font-size:13px;color:var(--muted)">[ADD LINK OR SCREENSHOT]</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- data ---------- */
+  var projects = [
+    {tag:'PROJECT 01',kind:'production monitoring',title:'MDEC line monitoring',img:'img/project-mdec.svg',alt:'MDEC production line dashboard illustration',
+     body:'Reads production line signals from S7-200 SMART PLCs through an IOT2050 gateway, stores them in PostgreSQL and shows the line on a ThingsBoard dashboard.',
+     list:['PLC signals collected through an IOT2050 gateway','History stored in PostgreSQL','Live ThingsBoard dashboard for the line'],
+     stack:'S7-200 SMART · IOT2050 · PostgreSQL · ThingsBoard'},
+    {tag:'PROJECT 02',kind:'vision inspection',title:'Wisedata bottle inspection',img:'img/project-wisedata.svg',alt:'Bottle inspection camera feed and defect report illustration',
+     body:'Tracks camera-detected defects on a bottle production facility. A Node-RED pipeline moves results into reports the team can use.',
+     list:['Camera defect tracking','Node-RED pipeline for results','Reporting for the production team'],
+     stack:'Node-RED · MQTT · cameras · reporting'},
+    {tag:'PROJECT 03',kind:'rule chains',title:'OEE and bottle counting',img:'img/project-oee.svg',alt:'OEE gauge and machine state timeline illustration',
+     body:'ThingsBoard rule chain scripts for injection molding and UV printing machines. They calculate OEE, count bottles and process machine telemetry.',
+     list:['OEE logic for injection molding and UV printing','Bottle counting from machine signals','Telemetry processing in rule chains'],
+     stack:'ThingsBoard CE · JavaScript rule nodes · WISE-4000'},
+    {tag:'PROJECT 04',kind:'internal tool',title:'Inventory management system',img:'img/project-inventory.svg',alt:'Inventory borrow and return table illustration',
+     body:'Tracks borrow and return of cameras, sensors, aluminium profile, wires and tools so the team knows what is where.',
+     list:['Borrow and return tracking','Covers cameras, sensors, aluminium profile, wires and tools'],
+     stack:'[ADD YOUR STACK]'}
+  ];
+  var cats = [
+    {h:'IoT platforms',d:'Where telemetry becomes dashboards, rules and alarms.',c:'#FFB547',items:['ThingsBoard CE','Node-RED']},
+    {h:'Protocols and hardware',d:'Getting signals off the machine and onto the network.',c:'#6FD3FF',items:['MQTT','Advantech WISE-4000','Siemens S7-200 SMART','Siemens IOT2050']},
+    {h:'Data and languages',d:'Storing, querying and scripting the data.',c:'#FF3D81',items:['PostgreSQL','SQL','JavaScript','Python']},
+    {h:'Next up',d:'Where I am heading. [EDIT THIS]',c:'#7C5CFF',items:['Cloud engineering','[ADD]']}
+  ];
+  function mono(n){var w=n.replace(/[\[\]]/g,'').split(/[\s-]+/).filter(Boolean);return w.length>1?(w[0][0]+w[1][0]).toUpperCase():n.replace(/[\[\]]/g,'').slice(0,2).toUpperCase()}
+  var sg=document.getElementById('skillGrid');
+  cats.forEach(function(c,i){
+    var d=document.createElement('div'); d.className='cat pre rv'; d.style.setProperty('--c',c.c); d.style.setProperty('--d',(i%2*0.08)+'s');
+    var h='<h3>'+c.h+'</h3><p>'+c.d+'</p><div class="tiles">';
+    c.items.forEach(function(t){h+='<div class="tile"><i aria-hidden="true">'+mono(t)+'</i><span>'+t+'</span></div>'});
+    d.innerHTML=h+'</div>'; sg.appendChild(d);
+  });
+
+  /* ---------- render projects + marquee ---------- */
+  var grid = document.getElementById('grid');
+  projects.forEach(function(p,i){
+    var b = document.createElement('button');
+    b.type='button'; b.className='card pre rv'; b.style.setProperty('--d',(i%2*0.08)+'s');
+    b.setAttribute('aria-haspopup','dialog');
+    b.innerHTML = '<div class="shot"><img src="'+p.img+'" alt="'+p.alt+'" width="800" height="500"><span class="kind">'+p.kind+'</span></div><div class="cbody"><div class="top">'+p.tag+'</div><h3>'+p.title+'</h3><p>'+p.body+'</p><div class="stk">'+p.stack+'</div><div class="more">open details →</div></div>';
+    b.addEventListener('click',function(){openModal(p,b)});
+    grid.appendChild(b);
+  });
+
+  /* ---------- copy email ---------- */
+  var cm=document.getElementById('copyMail'), cd=document.getElementById('copied');
+  cm.addEventListener('click',function(){
+    var em=cm.getAttribute('data-email');
+    function ok(){cd.textContent='Copied '+em}
+    function fail(){cd.textContent='Copy blocked here. Select the email and copy it manually.'}
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(em).then(ok,fail)}else{fail()} }catch(e){fail()}
+  });
+
+  /* ---------- mobile nav ---------- */
+  var burger=document.getElementById('burger'), links=document.getElementById('links');
+  burger.addEventListener('click',function(){
+    var o=links.classList.toggle('open'); burger.setAttribute('aria-expanded',o); burger.setAttribute('aria-label',o?'Close menu':'Open menu');
+  });
+  links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+
+  /* ---------- modal ---------- */
+  var scrim=document.getElementById('scrim'), closeBtn=document.getElementById('mclose'), lastFocus=null;
+  function openModal(p,from){
+    lastFocus=from;
+    document.getElementById('m-tag').textContent=p.tag+' · '+p.kind;
+    var mi=document.getElementById('m-img'); mi.src=p.img; mi.alt=p.alt;
+    document.getElementById('m-title').textContent=p.title;
+    document.getElementById('m-body').textContent=p.body;
+    var ul=document.getElementById('m-list'); ul.innerHTML='';
+    p.list.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
+    document.getElementById('m-stack').textContent=p.stack;
+    scrim.classList.add('show'); document.body.style.overflow='hidden'; closeBtn.focus();
+  }
+  function closeModal(){scrim.classList.remove('show');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+  closeBtn.addEventListener('click',closeModal);
+  scrim.addEventListener('click',function(e){if(e.target===scrim)closeModal()});
+  document.addEventListener('keydown',function(e){
+    if(!scrim.classList.contains('show'))return;
+    if(e.key==='Escape')closeModal();
+    if(e.key==='Tab'){e.preventDefault();closeBtn.focus()} /* only one focusable control */
+  });
+
+  /* ---------- typing role ---------- */
+  var roles=['system engineer','IoT dashboard builder','Node-RED and ThingsBoard developer','data pipeline tinkerer'], ri=0, ci=0, del=false, roleEl=document.getElementById('role');
+  function type(){
+    var w=roles[ri];
+    ci += del?-1:1;
+    roleEl.textContent=w.slice(0,ci);
+    var t = del?35:70;
+    if(!del && ci===w.length){del=true;t=1600}
+    else if(del && ci===0){del=false;ri=(ri+1)%roles.length;t=350}
+    setTimeout(type,t);
+  }
+  roleEl.textContent=roles[0];
+  if(!reduce){ci=roles[0].length;del=true;setTimeout(type,1400)}
+
+  /* ---------- fake live telemetry ---------- */
+  var tele=document.getElementById('tele'), count=1280;
+  if(!reduce){setInterval(function(){count+=1+Math.floor(Math.random()*3);tele.textContent='{"bottleCount": '+count+', "state": "RUN"}'},1200)}
+
+  /* ---------- scroll reveal (visible by default; below-fold only is hidden then revealed) ---------- */
+  var items=[].slice.call(document.querySelectorAll('.pre'));
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){io.observe(el)});
+    setTimeout(function(){items.forEach(function(el){el.classList.add('in')})},6000); /* safety net */
+  } else { items.forEach(function(el){el.classList.add('in')}) }
+
+  /* ---------- scroll progress + timeline fill ---------- */
+  var bar=document.getElementById('bar'), tl=document.getElementById('tl'), ticking=false;
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    var r=tl.getBoundingClientRect(), p=(innerHeight*0.65-r.top)/r.height;
+    tl.style.setProperty('--p',Math.max(0,Math.min(1,p)));
+    ticking=false;
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  addEventListener('resize',onScroll); onScroll();
+
+  /* ---------- card tilt + spotlight (mouse only) ---------- */
+  if(!reduce && matchMedia('(hover:hover)').matches){
+    [].forEach.call(document.querySelectorAll('.card'),function(c){
+      c.addEventListener('pointermove',function(e){
+        var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+        c.style.setProperty('--ry',((x-.5)*6)+'deg'); c.style.setProperty('--rx',((.5-y)*6)+'deg');
+        c.style.setProperty('--mx',(x*100)+'%'); c.style.setProperty('--my',(y*100)+'%');
+      });
+      c.addEventListener('pointerleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+    });
+  }
+
+  /* ---------- hero network canvas: IoT nodes with data packets ---------- */
+  var cv=document.getElementById('net'), ctx=cv.getContext('2d'), W=0,H=0,dpr=1,nodes=[],packets=[],mouse={x:-999,y:-999},running=true;
+  function size(){
+    dpr=Math.min(devicePixelRatio||1,2);
+    W=cv.clientWidth; H=cv.clientHeight;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.max(22,Math.min(80,Math.round(W*H/16000)));
+    nodes=[]; for(var i=0;i<n;i++){nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+  }
+  var LINK=130;
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    var i,j,a,b,dx,dy,d;
+    for(i=0;i<nodes.length;i++){
+      a=nodes[i];
+      if(!reduce){
+        a.x+=a.vx; a.y+=a.vy;
+        if(a.x<0||a.x>W)a.vx*=-1; if(a.y<0||a.y>H)a.vy*=-1;
+        dx=a.x-mouse.x; dy=a.y-mouse.y; d=Math.sqrt(dx*dx+dy*dy);
+        if(d<110&&d>0){a.x+=dx/d*1.4; a.y+=dy/d*1.4}
+      }
+    }
+    for(i=0;i<nodes.length;i++){
+      a=nodes[i];
+      for(j=i+1;j<nodes.length;j++){
+        b=nodes[j]; dx=a.x-b.x; dy=a.y-b.y; d=Math.sqrt(dx*dx+dy*dy);
+        if(d<LINK){ctx.strokeStyle='rgba(111,211,255,'+(0.28*(1-d/LINK))+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+      }
+    }
+    ctx.fillStyle='rgba(111,211,255,.85)';
+    for(i=0;i<nodes.length;i++){ctx.beginPath();ctx.arc(nodes[i].x,nodes[i].y,2,0,6.2832);ctx.fill()}
+    if(!reduce){
+      if(packets.length<10 && Math.random()<.05){
+        a=nodes[Math.floor(Math.random()*nodes.length)];
+        for(j=0;j<nodes.length;j++){b=nodes[j];dx=a.x-b.x;dy=a.y-b.y;d=Math.sqrt(dx*dx+dy*dy);if(d>20&&d<LINK){packets.push({a:a,b:b,t:0});break}}
+      }
+      for(i=packets.length-1;i>=0;i--){
+        var p=packets[i]; p.t+=.025;
+        if(p.t>=1){packets.splice(i,1);continue}
+        var x=p.a.x+(p.b.x-p.a.x)*p.t, y=p.a.y+(p.b.y-p.a.y)*p.t;
+        ctx.fillStyle='rgba(255,181,71,.25)';ctx.beginPath();ctx.arc(x,y,7,0,6.2832);ctx.fill();
+        ctx.fillStyle='#FFB547';ctx.beginPath();ctx.arc(x,y,2.6,0,6.2832);ctx.fill();
+      }
+    }
+    if(running&&!reduce)requestAnimationFrame(frame);
+  }
+  size(); frame();
+  addEventListener('resize',function(){size();if(reduce)frame()});
+  var hero=document.querySelector('.hero');
+  hero.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+  hero.addEventListener('pointerleave',function(){mouse.x=mouse.y=-999});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!running&&!reduce){running=true;requestAnimationFrame(frame)}else if(!v){running=false}},{threshold:0}).observe(hero);
+  }
+})();
+</script>
+</body>
+</html>

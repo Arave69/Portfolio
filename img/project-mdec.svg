@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="IBM Plex Mono,Menlo,Consolas,monospace">
+<rect width="800" height="500" fill="#0F1729"/>
+<rect width="800" height="36" fill="#121B2E"/>
+<circle cx="20" cy="18" r="5" fill="#3A4B6E"/><circle cx="38" cy="18" r="5" fill="#3A4B6E"/><circle cx="56" cy="18" r="5" fill="#3A4B6E"/>
+<text x="80" y="22" font-size="12" fill="#9AA9C2">MDEC / production line 01</text>
+<g font-size="11" fill="#9AA9C2">
+<rect x="24" y="56" width="240" height="84" rx="8" fill="#121B2E" stroke="#24324D"/><text x="40" y="82">LINE STATE</text><rect x="40" y="96" width="90" height="26" rx="13" fill="#6FD3FF" opacity=".25"/><circle cx="56" cy="109" r="5" fill="#6FD3FF"/><text x="68" y="113" fill="#6FD3FF">RUNNING</text>
+<rect x="280" y="56" width="240" height="84" rx="8" fill="#121B2E" stroke="#24324D"/><text x="296" y="82">PIECE COUNT</text><rect x="296" y="98" width="150" height="14" rx="4" fill="#FFB547"/>
+<rect x="536" y="56" width="240" height="84" rx="8" fill="#121B2E" stroke="#24324D"/><text x="552" y="82">CYCLE TIME</text><rect x="552" y="98" width="110" height="14" rx="4" fill="#6FD3FF"/>
+</g>
+<rect x="24" y="156" width="520" height="196" rx="8" fill="#121B2E" stroke="#24324D"/>
+<g stroke="#24324D"><path d="M40 200H528M40 244H528M40 288H528M40 328H528"/></g>
+<polyline fill="none" stroke="#FFB547" stroke-width="3" stroke-linejoin="round" points="40,310 90,290 140,300 190,250 240,262 290,220 340,236 390,198 440,214 490,184 528,190"/>
+<polyline fill="none" stroke="#6FD3FF" stroke-width="2" stroke-dasharray="5 5" points="40,320 100,312 160,316 220,290 280,296 340,270 400,274 460,250 528,256"/>
+<circle cx="528" cy="190" r="5" fill="#FFB547"/>
+<text x="40" y="176" font-size="12" fill="#9AA9C2">PRODUCTION OVER SHIFT</text>
+<rect x="560" y="156" width="216" height="196" rx="8" fill="#121B2E" stroke="#24324D"/>
+<text x="576" y="176" font-size="12" fill="#9AA9C2">ALARMS</text>
+<g><rect x="576" y="192" width="184" height="30" rx="6" fill="#0F1729"/><circle cx="592" cy="207" r="5" fill="#FFB547"/><rect x="606" y="203" width="110" height="8" rx="4" fill="#3A4B6E"/>
+<rect x="576" y="232" width="184" height="30" rx="6" fill="#0F1729"/><circle cx="592" cy="247" r="5" fill="#6FD3FF"/><rect x="606" y="243" width="90" height="8" rx="4" fill="#3A4B6E"/>
+<rect x="576" y="272" width="184" height="30" rx="6" fill="#0F1729"/><circle cx="592" cy="287" r="5" fill="#6FD3FF"/><rect x="606" y="283" width="120" height="8" rx="4" fill="#3A4B6E"/></g>
+<g font-size="12" text-anchor="middle">
+<rect x="24" y="380" width="150" height="48" rx="8" fill="#121B2E" stroke="#3A4B6E"/><text x="99" y="409" fill="#E6ECF5">S7-200 SMART</text>
+<rect x="224" y="380" width="150" height="48" rx="8" fill="#121B2E" stroke="#3A4B6E"/><text x="299" y="409" fill="#E6ECF5">IOT2050</text>
+<rect x="424" y="380" width="150" height="48" rx="8" fill="#121B2E" stroke="#3A4B6E"/><text x="499" y="409" fill="#E6ECF5">PostgreSQL</text>
+<rect x="624" y="380" width="152" height="48" rx="8" fill="#121B2E" stroke="#FFB547"/><text x="700" y="409" fill="#FFB547">ThingsBoard</text></g>
+<g stroke="#FFB547" stroke-width="2" fill="none"><path d="M174 404H224M374 404H424M574 404H624"/><path d="M216 398l8 6-8 6M416 398l8 6-8 6M616 398l8 6-8 6"/></g>
+<text x="24" y="470" font-size="11" fill="#3A4B6E">placeholder illustration, replace with a real dashboard screenshot</text>
+</svg>
