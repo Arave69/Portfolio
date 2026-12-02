@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="IBM Plex Mono,Menlo,Consolas,monospace">
+<rect width="800" height="500" fill="#0F1729"/>
+<rect width="800" height="36" fill="#121B2E"/>
+<circle cx="20" cy="18" r="5" fill="#3A4B6E"/><circle cx="38" cy="18" r="5" fill="#3A4B6E"/><circle cx="56" cy="18" r="5" fill="#3A4B6E"/>
+<text x="80" y="22" font-size="12" fill="#9AA9C2">client project / SHJ Interia</text>
+<rect x="24" y="56" width="240" height="120" rx="8" fill="#121B2E" stroke="#24324D"/>
+<rect x="280" y="56" width="240" height="120" rx="8" fill="#121B2E" stroke="#24324D"/>
+<rect x="536" y="56" width="240" height="120" rx="8" fill="#121B2E" stroke="#24324D"/>
+<g font-size="11" fill="#9AA9C2"><text x="44" y="84">METRIC A</text><text x="300" y="84">METRIC B</text><text x="556" y="84">METRIC C</text></g>
+<g font-size="28" font-weight="600"><text x="44" y="136" fill="#FFB547">--</text><text x="300" y="136" fill="#6FD3FF">--</text><text x="556" y="136" fill="#E6ECF5">--</text></g>
+<rect x="24" y="192" width="752" height="256" rx="8" fill="#121B2E" stroke="#24324D"/>
+<g stroke="#24324D"><path d="M44 404H756M44 344H756M44 284H756M44 224H756"/></g>
+<g fill="#6FD3FF" opacity=".55"><rect x="72" y="320" width="48" height="84"/><rect x="152" y="290" width="48" height="114"/><rect x="232" y="336" width="48" height="68"/><rect x="312" y="262" width="48" height="142"/><rect x="392" y="300" width="48" height="104"/><rect x="472" y="246" width="48" height="158"/><rect x="552" y="282" width="48" height="122"/><rect x="632" y="236" width="48" height="168"/></g>
+<text x="24" y="478" font-size="11" fill="#3A4B6E">placeholder illustration, replace with a real screenshot of the client project</text>
+</svg>

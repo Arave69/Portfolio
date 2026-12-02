@@ -87,8 +87,8 @@ h1 .hl{color:var(--accent)}
 @keyframes pulse{0%,18%{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,181,71,.12),0 0 24px rgba(255,181,71,.18)}22%,100%{border-color:var(--line);box-shadow:none}}
 
 /* projects */
-.grid{display:flex;flex-wrap:wrap;gap:20px}
-.card{flex:1 1 440px;min-width:0;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;display:flex;flex-direction:column;gap:0;cursor:pointer;
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:20px}
+.card{min-width:0;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;display:flex;flex-direction:column;gap:0;cursor:pointer;
   transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out,border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(255,181,71,.10),transparent 60%);opacity:0;transition:opacity .2s;pointer-events:none}
 .card:hover{border-color:var(--accent);box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
@@ -286,8 +286,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
             <dt>Name</dt><dd>Ariff</dd>
             <dt>Role</dt><dd>System Engineer, IRnow Sdn Bhd</dd>
             <dt>Location</dt><dd>Malaysia (UTC+8)</dd>
-            <dt>Education</dt><dd>[YOUR DEGREE, UNIVERSITY]</dd>
-            <dt>Email</dt><dd>[YOUR EMAIL]</dd>
+            <dt>Education</dt><dd>[YOUR DEGREE, UNIVERSITY, YEAR]</dd>
+            <dt>Email</dt><dd><a href="mailto:muhammad.ariff@irnow.com.my">muhammad.ariff@irnow.com.my</a></dd>
+            <dt>GitHub</dt><dd><a href="https://github.com/Arave69">github.com/Arave69</a></dd>
           </dl>
         </div>
       </div>
@@ -319,7 +320,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <h2 id="h-exp" class="pre rv" style="--d:.05s">Where I've worked</h2>
     <div class="tl" id="tl">
       <div class="job pre rv"><div class="when">Nov 2025 to present</div><div class="job-b"><h3>System Engineer</h3><div class="org">IRnow Sdn Bhd, Seri Kembangan</div><p>Dashboards, rule chain scripts and data pipelines for monitoring and analyzing manufacturing production lines.</p></div></div>
-      <div class="job pre rv"><div class="when">[DATES]</div><div class="job-b"><h3>[YOUR ROLE]</h3><div class="org">SHJ Interia</div><p>IT and data work. [ADD 1 OR 2 RESULTS YOU ARE PROUD OF]</p></div></div>
       <div class="job pre rv"><div class="when">[YEAR]</div><div class="job-b"><h3>Research paper</h3><div class="org">Conference paper</div><p>Hybrid genetic algorithm and neural network model for medical diagnosis of breast cancer.</p></div></div>
     </div>
   </div>
@@ -334,13 +334,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h2 id="h-contact">Have a line to monitor? <span class="grad">Let's build it.</span></h2>
       <p class="lead">Open to projects and conversations about industrial IoT, dashboards and data pipelines. Send me a message and I'll get back to you.</p>
       <div class="cta">
-        <a class="btn glow" href="mailto:you@example.com">Email me</a>
-        <button class="btn neon" id="copyMail" type="button" data-email="you@example.com">Copy email</button>
-        <a class="btn neon" href="https://github.com/">GitHub</a>
-        <a class="btn neon" href="https://linkedin.com/">LinkedIn</a>
+        <a class="btn glow" href="mailto:muhammad.ariff@irnow.com.my">Email me</a>
+        <button class="btn neon" id="copyMail" type="button" data-email="muhammad.ariff@irnow.com.my">Copy email</button>
+        <a class="btn neon" href="https://github.com/Arave69">GitHub</a>
+        <a class="btn neon" href="https://www.linkedin.com/in/[YOUR-LINKEDIN-ID]/">LinkedIn</a>
       </div>
       <p class="copied" id="copied" role="status"></p>
-      <div class="meta"><span>email <b>[YOUR EMAIL]</b></span><span>based in <b>Malaysia (UTC+8)</b></span><span><a href="resume.pdf">Download resume</a></span></div>
+      <div class="meta"><span>email <b>muhammad.ariff@irnow.com.my</b></span><span>based in <b>Malaysia (UTC+8)</b></span><span><a href="resume.pdf">Download resume</a></span></div>
     </div>
   </div>
 </section>
@@ -382,6 +382,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     {tag:'PROJECT 04',kind:'internal tool',title:'Inventory management system',img:'img/project-inventory.svg',alt:'Inventory borrow and return table illustration',
      body:'Tracks borrow and return of cameras, sensors, aluminium profile, wires and tools so the team knows what is where.',
      list:['Borrow and return tracking','Covers cameras, sensors, aluminium profile, wires and tools'],
+     stack:'[ADD YOUR STACK]'},
+    {tag:'PROJECT 05',kind:'client project',title:'[PROJECT TITLE] for SHJ Interia',img:'img/project-client.svg',alt:'Client project illustration (placeholder)',
+     body:'IT and data work for SHJ Interia, a client. [ADD WHAT YOU BUILT AND THE RESULT]',
+     list:['[RESULT OR FEATURE 1]','[RESULT OR FEATURE 2]','[RESULT OR FEATURE 3]'],
      stack:'[ADD YOUR STACK]'}
   ];
   var cats = [
