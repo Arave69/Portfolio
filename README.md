@@ -31,7 +31,7 @@ All of these are in `index.html`.
 | Search for | Where it shows | Replace with (example) |
 |---|---|---|
 | `[YOUR DEGREE, UNIVERSITY, YEAR]` | About > Personal details | `BSc Computer Science, Universiti X, 2024` |
-| `[YOUR-LINKEDIN-ID]` | Contact > LinkedIn button | the part after `linkedin.com/in/` in your profile URL, e.g. `ariff-abc123` |
+| `[YOUR-LINKEDIN-ID]` (2 places) | Contact > LinkedIn button, and the printed resume header | the part after `linkedin.com/in/` in your profile URL, e.g. `ariff-abc123` |
 | `[YEAR]` | Experience > Research paper | `2023` |
 | `[PROJECT TITLE]` | Projects > PROJECT 05 (SHJ Interia) | `Production dashboard` |
 | `[ADD WHAT YOU BUILT AND THE RESULT]` | PROJECT 05 description | one or two sentences |
@@ -122,6 +122,72 @@ Notes:
 - The access key is meant to be public. It only lets people send messages to you; it cannot read anything.
 - Until the key is filled in, or if Web3Forms is unreachable, the form opens the visitor's email app with the message already written, so nothing is lost.
 - The hidden `botcheck` box is a spam trap. Leave it in.
+
+## Cloud hosting on AWS (S3 + CloudFront, HTTPS)
+
+The same site also runs on AWS, defined as code in `infra/main.tf` (Terraform):
+
+```
+Browser --HTTPS--> CloudFront (edge cache, gzip/brotli, security headers)
+                       |
+                       | Origin Access Control (SigV4)
+                       v
+                   S3 bucket (private, all public access blocked)
+```
+
+What it shows:
+
+- **Private origin.** The bucket blocks all public access. Its policy allows `s3:GetObject` only from this one CloudFront distribution (`AWS:SourceArn` condition).
+- **HTTPS everywhere.** Requests over HTTP redirect to HTTPS, served on the free `*.cloudfront.net` certificate. HTTP/2 and HTTP/3 are on.
+- **Edge caching and compression** through the AWS managed `CachingOptimized` policy.
+- **Security headers** (HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) through the managed `SecurityHeadersPolicy`.
+- **Infrastructure as code.** `terraform destroy` removes everything.
+
+### What you need
+
+- An AWS account. A small static site like this usually stays inside the CloudFront free allowance. Check current pricing on the AWS site before you deploy, and set a billing alarm.
+- [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html), signed in with `aws configure sso` or `aws configure`. Use an IAM identity that can manage S3 and CloudFront, not the root account.
+- [Terraform](https://developer.hashicorp.com/terraform/install) 1.6 or newer.
+
+### Deploy
+
+Run these from the repo root, one at a time:
+
+```powershell
+terraform -chdir=infra init
+```
+
+```powershell
+terraform -chdir=infra apply
+```
+
+Type `yes` when asked. The CloudFront distribution takes a few minutes to deploy.
+
+```powershell
+$bucket = terraform -chdir=infra output -raw bucket_name
+$dist = terraform -chdir=infra output -raw distribution_id
+aws s3 sync . "s3://$bucket" --delete --exclude ".git/*" --exclude ".github/*" --exclude "infra/*" --exclude "tools/*" --exclude "README.md" --exclude ".gitignore"
+aws cloudfront create-invalidation --distribution-id $dist --paths "/*"
+terraform -chdir=infra output -raw site_url
+```
+
+Open the printed `https://....cloudfront.net` address.
+
+### Update after a change
+
+Run the `aws s3 sync` and `aws cloudfront create-invalidation` lines again. The invalidation clears the edge cache so visitors get the new version.
+
+### Remove everything
+
+```powershell
+terraform -chdir=infra destroy
+```
+
+Notes:
+
+- The `canonical` and `og:url` tags still point at the GitHub Pages address, so search engines treat that one as the main copy.
+- For a custom domain, add an ACM certificate in `us-east-1` and set `aliases` and `viewer_certificate.acm_certificate_arn` on the distribution.
+- Terraform state is git-ignored. Keep it local, or move it to an S3 backend later.
 
 ## Sharing preview (SEO and social)
 
