@@ -80,6 +80,19 @@ git push
 
 GitHub Actions deploys the site about one minute after the push.
 
+## Deploy (GitHub Pages)
+
+- Repo: <https://github.com/Arave69/Portfolio>
+- Live site: <https://arave69.github.io/Portfolio/> (the `/Portfolio/` part is case-sensitive)
+- Workflow: `.github/workflows/pages.yml` publishes the repo on every push to `main`.
+
+One-time setup:
+
+1. Open <https://github.com/Arave69/Portfolio/settings/pages>.
+2. Under **Build and deployment > Source**, choose **GitHub Actions**. Nothing else needs to change.
+3. Open the **Actions** tab. If the first "Deploy to GitHub Pages" run failed because Pages was not enabled yet, open it and click **Re-run all jobs**.
+4. When the run is green, the site is live at the URL above. Later pushes deploy automatically in about a minute.
+
 ## Resume PDF
 
 `resume.pdf` is the "Download resume" file. It is printed from the website itself: the print stylesheet at the end of the `<style>` block turns the page into a one-page A4 resume (press `Ctrl+P` on the site to see it).
